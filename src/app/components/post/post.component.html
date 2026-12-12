@@ -1,14 +1,14 @@
 <article class="bg-[#0a0a0a] min-h-screen">
-  <div class="relative h-[60vh] min-h-[500px] overflow-hidden">
+  <div class="relative h-[60vh] min-h-125 overflow-hidden">
     <img
       [alt]="post()?.title"
       class="absolute inset-0 w-full h-full object-cover"
       [src]="post()?.image"
     />
     <div
-      class="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-[#0a0a0a]/50 to-transparent"
+      class="absolute inset-0 bg-linear-to-t from-[#0a0a0a] via-[#0a0a0a]/50 to-transparent"
     ></div>
-    <div class="absolute inset-0 bg-gradient-to-r from-[#0a0a0a]/30 to-transparent"></div>
+    <div class="absolute inset-0 bg-linear-to-t from-[#0a0a0a]/30 to-transparent"></div>
     <div class="absolute top-8 right-8 left-8">
       <nav
         class="inline-flex items-center gap-2 px-4 py-2 bg-black/30 backdrop-blur-md rounded-full text-sm border border-white/10"
@@ -25,7 +25,7 @@
           data-discover="true"
           >المدونة</a
         ><i class="fa-solid fa-chevron-left text-white/30 text-xs"></i
-        ><span class="text-orange-400 font-medium truncate max-w-[200px]">{{
+        ><span class="text-orange-400 font-medium truncate max-w-50">{{
           post()?.category
         }}</span>
       </nav>
@@ -73,7 +73,7 @@
     <div class="grid lg:grid-cols-[1fr_300px] gap-12">
       <div class="order-2 lg:order-1">
         <div
-          class="p-6 bg-gradient-to-r from-orange-500/10 to-yellow-500/5 rounded-2xl border border-orange-500/20 mb-10"
+          class="p-6 bg-linear-to-t from-orange-500/10 to-yellow-500/5 rounded-2xl border border-orange-500/20 mb-10"
         >
           <p class="text-lg text-neutral-200 leading-relaxed italic">"{{ post()?.excerpt }}"</p>
         </div>
@@ -149,7 +149,7 @@
           </div>
         </div>
         <div
-          class="mt-6 p-8 bg-gradient-to-br from-[#161616] to-[#111111] rounded-2xl border border-[#262626]"
+          class="mt-6 p-8 bg-linear-to-br from-[#161616] to-[#111111] rounded-2xl border border-[#262626]"
         >
           <div class="flex flex-col sm:flex-row items-center sm:items-start gap-6">
             <img
@@ -214,7 +214,7 @@
             </div>
           </div>
           <div
-            class="p-6 bg-gradient-to-br from-orange-500/10 to-yellow-500/5 rounded-2xl border border-orange-500/20"
+            class="p-6 bg-linear-to-br from-orange-500/10 to-yellow-500/5 rounded-2xl border border-orange-500/20"
           >
             <div class="text-center">
               <div
@@ -269,7 +269,7 @@
                 [src]="post.image"
                 class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
               />
-              <div class="absolute inset-0 bg-gradient-to-t from-[#111111] to-transparent"></div>
+              <div class="absolute inset-0 bg-linear-to-t from-[#111111] to-transparent"></div>
               <span
                 class="absolute top-4 right-4 px-3 py-1 bg-orange-500 text-white text-xs font-bold rounded-full"
                 >{{ post.category }}</span
