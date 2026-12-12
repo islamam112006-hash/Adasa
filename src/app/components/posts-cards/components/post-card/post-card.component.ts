@@ -1,24 +1,15 @@
-import { Component, Input } from '@angular/core';
+import { Component, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Post } from '../../../../models/blog';
+import { ArabicDatePipe } from '../../../../pipes/arabic-date.pipe';
 
 @Component({
   selector: 'app-post-card',
-  imports: [RouterLink],
+  imports: [RouterLink, ArabicDatePipe],
   templateUrl: './post-card.component.html',
   styleUrl: './post-card.component.css',
 })
 export class PostCardComponent {
-  @Input({ required: true }) post!: Post;
-  @Input() isListView = false;
-
-  public formatDate(dateString: string): string {
-    if (!dateString) return '';
-    const date = new Date(dateString);
-    return new Intl.DateTimeFormat('ar-EG', {
-      day: 'numeric',
-      month: 'long',
-      year: 'numeric',
-    }).format(date);
-  }
+  readonly post = input.required<Post>();
+  readonly isListView = input(false);
 }

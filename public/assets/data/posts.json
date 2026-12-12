@@ -506,11 +506,11 @@
     }
   ],
   "categories": [
-    { "name": "إضاءة", "count": 3, "color": "emerald" },
-    { "name": "بورتريه", "count": 3, "color": "purple" },
-    { "name": "مناظر طبيعية", "count": 2, "color": "blue" },
-    { "name": "تقنيات", "count": 5, "color": "orange" },
-    { "name": "معدات", "count": 3, "color": "emerald" }
+    { "name": "إضاءة", "count": 4, "color": "emerald" },
+    { "name": "بورتريه", "count": 6, "color": "purple" },
+    { "name": "مناظر طبيعية", "count": 4, "color": "blue" },
+    { "name": "تقنيات", "count": 9, "color": "orange" },
+    { "name": "معدات", "count": 5, "color": "emerald" }
   ],
   "siteInfo": {
     "name": "عدسة",
@@ -518,10 +518,8 @@
     "description": "مدونة متخصصة في فن التصوير الفوتوغرافي، نشارك معكم أسرار المحترفين ونصائح عملية لتطوير مهاراتكم.",
     "email": "ziadshaaban45@gmail.com",
     "social": {
-      "twitter": "https://x.com/home",
       "github": "https://github.com/ziadshaaban1234",
-      "linkedin": "https://www.linkedin.com/in/ziad-shaaban-954ab12bb/",
-      "youtube": "https://www.youtube.com/"
+      "linkedin": "https://www.linkedin.com/in/ziad-shaaban-954ab12bb/"
     }
   }
 }

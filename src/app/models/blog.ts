@@ -40,8 +40,6 @@ export interface SiteInfo {
 }
 
 export interface SocialLinks {
-  twitter: string;
   github: string;
   linkedin: string;
-  youtube: string;
 }

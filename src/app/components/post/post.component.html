@@ -1,9 +1,9 @@
 <article class="bg-[#0a0a0a] min-h-screen">
   <div class="relative h-[60vh] min-h-[500px] overflow-hidden">
     <img
-      [alt]="post?.title"
+      [alt]="post()?.title"
       class="absolute inset-0 w-full h-full object-cover"
-      [src]="post?.image"
+      [src]="post()?.image"
     />
     <div
       class="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-[#0a0a0a]/50 to-transparent"
@@ -26,7 +26,7 @@
           >المدونة</a
         ><i class="fa-solid fa-chevron-left text-white/30 text-xs"></i
         ><span class="text-orange-400 font-medium truncate max-w-[200px]">{{
-          post?.category
+          post()?.category
         }}</span>
       </nav>
     </div>
@@ -36,34 +36,34 @@
           <a
             class="px-4 py-2 bg-orange-500 text-white text-sm font-bold rounded-full hover:bg-orange-600 transition-colors"
             routerLink="/blog"
-            [queryParams]="{ category: post?.category }"
+            [queryParams]="{ category: post()?.category }"
             data-discover="true"
-            >{{ post?.category }}</a
+            >{{ post()?.category }}</a
           >
           <div class="flex items-center gap-4 text-white/70 text-sm">
             <span class="flex items-center gap-2"
-              ><i class="fa-regular fa-calendar"></i>{{ formatDate(post?.date) }}</span
+              ><i class="fa-regular fa-calendar"></i>{{ post()?.date | arabicDate }}</span
             ><span class="flex items-center gap-2"
-              ><i class="fa-regular fa-clock"></i>{{ post?.readTime }}</span
+              ><i class="fa-regular fa-clock"></i>{{ post()?.readTime }}</span
             >
           </div>
         </div>
         <h1
           class="text-3xl md:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight max-w-4xl"
         >
-          {{ post?.title }}
+          {{ post()?.title }}
         </h1>
         <div
           class="flex items-center gap-4 p-4 bg-white/5 backdrop-blur-md rounded-2xl border border-white/10 w-fit"
         >
           <img
-            [alt]="post?.author?.name"
+            [alt]="post()?.author?.name"
             class="w-14 h-14 rounded-full object-cover ring-2 ring-orange-500/50"
-            [src]="post?.author?.avatar"
+            [src]="post()?.author?.avatar"
           />
           <div>
-            <p class="font-bold text-white">{{ post?.author?.name }}</p>
-            <p class="text-sm text-white/60">{{ post?.author?.role }}</p>
+            <p class="font-bold text-white">{{ post()?.author?.name }}</p>
+            <p class="text-sm text-white/60">{{ post()?.author?.role }}</p>
           </div>
         </div>
       </div>
@@ -75,13 +75,13 @@
         <div
           class="p-6 bg-gradient-to-r from-orange-500/10 to-yellow-500/5 rounded-2xl border border-orange-500/20 mb-10"
         >
-          <p class="text-lg text-neutral-200 leading-relaxed italic">"{{ post?.excerpt }}"</p>
+          <p class="text-lg text-neutral-200 leading-relaxed italic">"{{ post()?.excerpt }}"</p>
         </div>
         <div class="prose-custom">
-          @for (postTopic of postData; track $index) {
+          @for (contentSection of contentSections(); track $index) {
             @if ($index === 0) {
               <p class="text-neutral-300 leading-relaxed mb-6 text-lg">
-                {{ postTopic.content }}
+                {{ contentSection.content }}
               </p>
             } @else {
               <div [id]="'section-' + $index" class="relative -top-28"></div>
@@ -91,10 +91,10 @@
                 <span
                   class="flex items-center justify-center w-10 h-10 bg-orange-500/10 rounded-xl border border-orange-500/30"
                   ><i class="fa-solid fa-camera text-orange-500"></i></span
-                >{{ postTopic.title }}
+                >{{ contentSection.title }}
               </h2>
               <p class="text-neutral-300 leading-relaxed mb-6 text-lg">
-                {{ postTopic.content }}
+                {{ contentSection.content }}
               </p>
             }
           }
@@ -109,7 +109,7 @@
             <h3 class="font-bold text-white">الوسوم</h3>
           </div>
           <div class="flex flex-wrap gap-2">
-            @for (tag of post?.tags; track $index) {
+            @for (tag of post()?.tags ?? []; track $index) {
               <span
                 class="px-4 py-2 bg-[#1a1a1a] text-neutral-400 text-sm rounded-full border border-[#262626] hover:border-orange-500/50 hover:text-orange-500 transition-colors cursor-pointer"
                 >#{{ tag }}</span
@@ -153,16 +153,16 @@
         >
           <div class="flex flex-col sm:flex-row items-center sm:items-start gap-6">
             <img
-              [alt]="post?.author?.name"
+              [alt]="post()?.author?.name"
               class="w-24 h-24 rounded-2xl object-cover ring-4 ring-orange-500/20"
-              [src]="post?.author?.avatar"
+              [src]="post()?.author?.avatar"
             />
             <div class="text-center sm:text-right flex-1">
               <span class="text-xs text-orange-500 font-semibold uppercase tracking-wider"
                 >كاتب المقال</span
               >
-              <h3 class="text-xl font-bold text-white mt-1">{{ post?.author?.name }}</h3>
-              <p class="text-neutral-500 text-sm mb-3">{{ post?.author?.role }}</p>
+              <h3 class="text-xl font-bold text-white mt-1">{{ post()?.author?.name }}</h3>
+              <p class="text-neutral-500 text-sm mb-3">{{ post()?.author?.role }}</p>
               <p class="text-neutral-400 text-sm leading-relaxed">
                 مصور محترف شغوف بمشاركة المعرفة والخبرات في عالم التصوير الفوتوغرافي.
               </p>
@@ -182,7 +182,7 @@
               <h3 class="font-bold text-white">محتويات المقال</h3>
             </div>
             <nav class="space-y-2">
-              @for (postTopic of postData; track $index) {
+              @for (contentSection of contentSections(); track $index) {
                 @if ($index !== 0) {
                   <a
                     [routerLink]="[]"
@@ -191,7 +191,7 @@
                     ><span
                       class="flex items-center justify-center w-6 h-6 bg-[#1a1a1a] rounded-lg text-xs font-bold text-neutral-500 group-hover:bg-orange-500/10 group-hover:text-orange-500 transition-colors"
                       >{{ $index }}</span
-                    ><span class="text-sm">{{ postTopic.title }}</span></a
+                    ><span class="text-sm">{{ contentSection.title }}</span></a
                   >
                 }
               }
@@ -201,13 +201,13 @@
             <div class="grid grid-cols-2 gap-4">
               <div class="text-center p-4 bg-[#0a0a0a] rounded-xl">
                 <i class="fa-regular fa-clock text-orange-500 text-xl mb-2"></i>
-                <p class="text-white font-bold">{{ post?.readTime }}</p>
+                <p class="text-white font-bold">{{ post()?.readTime }}</p>
                 <p class="text-neutral-500 text-xs">وقت القراءة</p>
               </div>
               <div class="text-center p-4 bg-[#0a0a0a] rounded-xl">
                 <i class="fa-regular fa-calendar text-orange-500 text-xl mb-2"></i>
                 <p class="text-white font-bold text-sm">
-                  {{ formatDate(post?.date).split(' ').slice(0, 2).join(' ') }}
+                  {{ (post()?.date | arabicDate).split(' ').slice(0, 2).join(' ') }}
                 </p>
                 <p class="text-neutral-500 text-xs">تاريخ النشر</p>
               </div>
@@ -257,7 +257,7 @@
         ></a>
       </div>
       <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        @for (post of recommendedPosts; track $index) {
+        @for (post of relatedPosts(); track $index) {
           <a
           [routerLink]="['/blog', post.slug]"
 

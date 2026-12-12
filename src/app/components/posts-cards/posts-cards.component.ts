@@ -1,4 +1,5 @@
-import { Component, ElementRef, inject, viewChild, OnInit } from '@angular/core';
+import { Component, computed, effect, inject, signal } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
 import { PostCardComponent } from './components/post-card/post-card.component';
 import { ActivatedRoute } from '@angular/router';
 import blogData from '../../../../public/assets/data/posts.json';
@@ -10,99 +11,72 @@ import { Category, Post } from '../../models/blog';
   templateUrl: './posts-cards.component.html',
   styleUrl: './posts-cards.component.css',
 })
-export class PostsCardsComponent implements OnInit {
-  private readonly route = inject(ActivatedRoute);
-  private readonly filterInput = viewChild<ElementRef<HTMLInputElement>>('filterSelector');
-  private readonly categories: Category[] = blogData.categories;
+export class PostsCardsComponent {
+  private readonly activatedRoute = inject(ActivatedRoute);
   private readonly posts: Post[] = blogData.posts;
-  private currentCategory: Category | null = null;
-  private filter: string | null = null;
-  private currentPageNumber = 1;
+  public readonly categories: Category[] = blogData.categories;
+  private readonly routeQueryParams = toSignal(this.activatedRoute.queryParamMap, {
+    initialValue: this.activatedRoute.snapshot.queryParamMap,
+  });
   private readonly postsPerPage = 6;
-  public isListView = false;
-
-  ngOnInit(): void {
-    this.route.queryParamMap.subscribe((params) => {
-      const categoryName = params.get('category');
-
-      if (categoryName) {
-        const foundCategory = this.categories.find((category) => category.name === categoryName);
-        this.currentCategory = foundCategory ?? null;
-      } else {
-        this.currentCategory = null;
-      }
-
-      this.openPageNumber(1);
-    });
-  }
-
-  public getAllPosts(): Post[] {
-    const search = this.filter?.toLowerCase();
+  public readonly currentCategory = signal<Category | null>(null);
+  public readonly searchQuery = signal<string | null>(null);
+  public readonly currentPage = signal(1);
+  public readonly isListView = signal(false);
+  private readonly categoryFromRoute = computed(() => {
+    const categoryName = this.routeQueryParams().get('category');
+    return this.categories.find((category) => category.name === categoryName) ?? null;
+  });
+  // Apply URL category changes and restart pagination so the new filter begins on page one.
+  private readonly syncCategoryFromRoute = effect(() => {
+    this.currentCategory.set(this.categoryFromRoute());
+    this.currentPage.set(1);
+  });
+  public readonly filteredPosts = computed(() => {
+    const normalizedSearchQuery = this.searchQuery()?.toLowerCase();
+    const currentCategory = this.currentCategory();
     return this.posts.filter((post) => {
-      const matchesCategory = !this.currentCategory || post.category === this.currentCategory.name;
+      const matchesCategory = !currentCategory || post.category === currentCategory.name;
       const matchesSearch =
-        !search ||
-        post.title.toLowerCase().includes(search) ||
-        post.excerpt.toLowerCase().includes(search);
+        !normalizedSearchQuery ||
+        post.title.toLowerCase().includes(normalizedSearchQuery) ||
+        post.excerpt.toLowerCase().includes(normalizedSearchQuery);
 
       return matchesCategory && matchesSearch;
     });
+  });
+  public readonly totalPages = computed(() =>
+    Math.ceil(this.filteredPosts().length / this.postsPerPage),
+  );
+  public readonly pageNumbers = computed(() =>
+    Array.from({ length: this.totalPages() }, (_, index) => index + 1),
+  );
+  public readonly paginatedPosts = computed(() =>
+    this.filteredPosts().slice(
+      (this.currentPage() - 1) * this.postsPerPage,
+      this.currentPage() * this.postsPerPage,
+    ),
+  );
+
+  public selectCategory(category: Category | null): void {
+    this.currentCategory.set(category);
   }
 
-  public getPosts(): Post[] {
-    return this.getAllPosts().slice(
-      (this.currentPageNumber - 1) * this.postsPerPage,
-      this.currentPageNumber * this.postsPerPage,
-    );
+  public setSearchQuery(searchQuery: string | null): void {
+    this.searchQuery.set(searchQuery?.trim() || null);
+    this.goToPage(1);
   }
 
-  public getCategories(): Category[] {
-    return this.categories;
+  public goToPage(pageNumber: number): void {
+    const lastPage = this.totalPages();
+    if (pageNumber >= lastPage) this.currentPage.set(lastPage);
+    else if (pageNumber <= 1) this.currentPage.set(1);
+    else this.currentPage.set(pageNumber);
   }
 
-  public getCurrentCategory(): Category | null {
-    return this.currentCategory;
-  }
-
-  public setCurrentCategory(category: Category | null): void {
-    this.currentCategory = category;
-  }
-
-  public getFilter(): string | null {
-    return this.filter;
-  }
-
-  public setFilter(filter: string | null): void {
-    this.filter = filter?.trim() || null;
-    this.openPageNumber(1);
-  }
-
-  public getCurrentPageNumber(): number {
-    return this.currentPageNumber;
-  }
-
-  public getMaxPageNumber(): number {
-    return Math.ceil(this.getAllPosts().length / this.postsPerPage);
-  }
-
-  public getPageNumbers(): number[] {
-    return Array.from({ length: this.getMaxPageNumber() }, (_, i) => i + 1);
-  }
-
-  public openPageNumber(pageNumber: number): void {
-    const maxPageNumber = this.getMaxPageNumber();
-    if (pageNumber >= maxPageNumber) this.currentPageNumber = maxPageNumber;
-    else if (pageNumber <= 1) this.currentPageNumber = 1;
-    else this.currentPageNumber = pageNumber;
-  }
-
-  public resetPosts(): void {
-    this.setCurrentCategory(null);
-    this.setFilter(null);
-    const filterInput = this.filterInput();
-    if (filterInput) {
-      filterInput.nativeElement.value = '';
-    }
-    this.openPageNumber(1);
+  public clearFilters(): void {
+    this.setSearchQuery(null);
+    this.selectCategory(null);
+    this.goToPage(1);
   }
 }

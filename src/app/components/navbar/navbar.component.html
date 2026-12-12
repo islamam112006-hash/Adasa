@@ -54,11 +54,11 @@
         ><a class="btn-primary text-sm" routerLink="/blog">ابدأ القراءة</a>
       </div>
       <button
-        (click)="isMenuOpen = !isMenuOpen"
+        (click)="toggleMenu()"
         class="md:hidden p-3 text-neutral-400 hover:text-white hover:bg-[#161616] rounded-xl transition-all duration-300 border border-transparent hover:border-[#262626]"
       >
         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          @if (!isMenuOpen) {
+          @if (!isMenuOpen()) {
             <path
               stroke-linecap="round"
               stroke-linejoin="round"
@@ -78,14 +78,14 @@
     </div>
     <div
       class="md:hidden overflow-hidden transition-all duration-300 max-h-0"
-      [class.max-h-0]="!isMenuOpen"
-      [class.max-h-96]="isMenuOpen"
-      [class.pb-6]="isMenuOpen"
+      [class.max-h-0]="!isMenuOpen()"
+      [class.max-h-96]="isMenuOpen()"
+      [class.pb-6]="isMenuOpen()"
     >
       <div class="bg-[#161616] backdrop-blur-xl rounded-2xl p-4 border border-[#262626]">
         <div class="flex flex-col space-y-1">
           <a
-            (click)="isMenuOpen = false"
+            (click)="closeMenu()"
             routerLink="/"
             [routerLinkActiveOptions]="{ exact: true }"
             routerLinkActive="bg-orange-500/10 text-orange-500 border border-orange-500/30"
@@ -94,7 +94,7 @@
           >
 
           <a
-            (click)="isMenuOpen = false"
+            (click)="closeMenu()"
             routerLink="/blog"
             routerLinkActive="bg-orange-500/10 text-orange-500 border border-orange-500/30"
             class="px-4 py-3 rounded-xl text-sm font-medium transition-all duration-300 text-neutral-400"
@@ -102,7 +102,7 @@
           >
 
           <a
-            (click)="isMenuOpen = false"
+            (click)="closeMenu()"
             routerLink="/about"
             routerLinkActive="bg-orange-500/10 text-orange-500 border border-orange-500/30"
             class="px-4 py-3 rounded-xl text-sm font-medium transition-all duration-300 text-neutral-400"
@@ -110,7 +110,7 @@
           >
 
           <a
-            (click)="isMenuOpen = false"
+            (click)="closeMenu()"
             routerLink="/blog"
             class="btn-primary text-sm text-center mt-2"
             >ابدأ القراءة</a

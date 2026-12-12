@@ -12,7 +12,7 @@
   ></div>
   <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
     <div class="text-center max-w-4xl mx-auto">
-      <div class="section-label inline-flex items-center gap-2 mb-8 animate-fade-in">
+      <div class="section-label mb-8 animate-fade-in">
         <span class="relative flex h-2 w-2"
           ><span
             class="animate-ping absolute inline-flex h-full w-full rounded-full bg-orange-500 opacity-75"
@@ -30,7 +30,7 @@
       </p>
       <div class="flex flex-col sm:flex-row justify-center gap-4 mb-16">
         <a
-          class="btn-primary inline-flex items-center justify-center gap-2 group"
+          class="btn-primary gap-2 group"
           routerLink="/blog"
           data-discover="true"
           ><span>استكشف المقالات</span
@@ -47,7 +47,7 @@
               d="M17 8l4 4m0 0l-4 4m4-4H3"
             ></path></svg></a
         ><a
-          class="btn-secondary inline-flex items-center justify-center gap-2"
+          class="btn-secondary gap-2"
           routerLink="/about"
           data-discover="true"
           ><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -66,23 +66,23 @@
           style="animation-delay: 0ms"
         >
           <i class="fa-solid fa-newspaper text-2xl text-orange-500 mb-1"></i>
-          <p class="text-2xl md:text-3xl font-bold gradient-text">+50</p>
+          <p class="text-2xl md:text-3xl font-bold gradient-text">{{ articleCount }}</p>
           <p class="text-neutral-500 text-sm">مقالة</p>
         </div>
         <div
           class="glass-card p-4 hover:scale-105 transition-transform duration-300"
           style="animation-delay: 100ms"
         >
-          <i class="fa-solid fa-users text-2xl text-orange-500 mb-1"></i>
-          <p class="text-2xl md:text-3xl font-bold gradient-text">+10ألف</p>
-          <p class="text-neutral-500 text-sm">قارئ</p>
+          <i class="fa-solid fa-star text-2xl text-orange-500 mb-1"></i>
+          <p class="text-2xl md:text-3xl font-bold gradient-text">{{ featuredPosts.length }}</p>
+          <p class="text-neutral-500 text-sm">مقالات مميزة</p>
         </div>
         <div
           class="glass-card p-4 hover:scale-105 transition-transform duration-300"
           style="animation-delay: 200ms"
         >
           <i class="fa-solid fa-folder-open text-2xl text-orange-500 mb-1"></i>
-          <p class="text-2xl md:text-3xl font-bold gradient-text">4</p>
+          <p class="text-2xl md:text-3xl font-bold gradient-text">{{ categories.length }}</p>
           <p class="text-neutral-500 text-sm">تصنيفات</p>
         </div>
         <div
@@ -90,7 +90,7 @@
           style="animation-delay: 300ms"
         >
           <i class="fa-solid fa-pen-nib text-2xl text-orange-500 mb-1"></i>
-          <p class="text-2xl md:text-3xl font-bold gradient-text">6</p>
+          <p class="text-2xl md:text-3xl font-bold gradient-text">{{ authorCount }}</p>
           <p class="text-neutral-500 text-sm">كاتب</p>
         </div>
       </div>
@@ -112,8 +112,12 @@
             ><span class="relative inline-flex rounded-full h-2 w-2 bg-orange-500"></span></span
           >مميز</span
         >
-        <h2 class="section-title text-white">مقالات مختارة</h2>
-        <p class="section-subtitle max-w-lg">محتوى منتقى لبدء رحلة تعلمك</p>
+        <h2 class="text-4xl leading-tight font-bold text-white md:text-5xl lg:text-6xl">
+          مقالات مختارة
+        </h2>
+        <p class="mt-4 max-w-lg text-lg leading-relaxed text-neutral-400">
+          محتوى منتقى لبدء رحلة تعلمك
+        </p>
       </div>
       <a
         class="group inline-flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-orange-500 to-orange-600 text-white rounded-xl font-medium transition-all duration-300 hover:-translate-y-0.5"
@@ -199,7 +203,7 @@
                     </div>
                     <div>
                       <p class="text-sm font-semibold text-white">{{ post.author.name }}</p>
-                      <p class="text-xs text-neutral-500">{{ formatDate(post.date) }}</p>
+                      <p class="text-xs text-neutral-500">{{ post.date | arabicDate }}</p>
                     </div>
                   </div>
                   <span
@@ -236,10 +240,16 @@
           ><span class="relative inline-flex rounded-full h-2 w-2 bg-orange-500"></span></span
         >التصنيفات</span
       >
-      <h2 class="section-title text-white">استكشف حسب الموضوع</h2>
-      <p class="section-subtitle max-w-lg mx-auto">اعثر على محتوى مصمم حسب اهتماماتك</p>
+      <h2 class="text-4xl leading-tight font-bold text-white md:text-5xl lg:text-6xl">
+        استكشف حسب الموضوع
+      </h2>
+      <p class="mx-auto mt-4 max-w-lg text-lg leading-relaxed text-neutral-400">
+        اعثر على محتوى مصمم حسب اهتماماتك
+      </p>
     </div>
-    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
+    <div
+      class="grid grid-cols-2 gap-4 max-[380px]:grid-cols-1 max-[380px]:gap-2 md:grid-cols-4 md:gap-6"
+    >
       @for (category of categories; track $index) {
         <a
           class="group relative block p-6 rounded-2xl bg-[#161616] border border-[#262626] overflow-hidden hover:border-orange-500/30 transition-all duration-500 hover:-translate-y-1"
@@ -256,7 +266,7 @@
             >
               <i
                 class="fa-solid text-xl text-orange-500 group-hover:text-white transition-colors duration-300"
-                [class]="getCategoryIcon(category.name)"
+                [class]="getIconForCategory(category.name)"
                 ></i>
             </div>
             <h3
@@ -307,8 +317,12 @@
             ><span class="relative inline-flex rounded-full h-2 w-2 bg-orange-500"></span></span
           >الأحدث</span
         >
-        <h2 class="section-title text-white">أحدث المقالات</h2>
-        <p class="section-subtitle max-w-lg">محتوى جديد طازج من المطبعة</p>
+        <h2 class="text-4xl leading-tight font-bold text-white md:text-5xl lg:text-6xl">
+          أحدث المقالات
+        </h2>
+        <p class="mt-4 max-w-lg text-lg leading-relaxed text-neutral-400">
+          محتوى جديد طازج من المطبعة
+        </p>
       </div>
       <a
         class="group inline-flex items-center gap-2 text-orange-500 font-semibold hover:text-orange-400 transition-colors"
@@ -330,7 +344,10 @@
     </div>
     <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
       @for (post of recentPosts; track $index) {
-      <article class="group card overflow-hidden" [style.animation-delay]="$index * 100 + 'ms'">
+      <article
+        class="group card overflow-hidden max-[380px]:rounded-lg max-[380px]:p-2 max-[280px]:rounded-[7px] max-[280px]:p-[7px] max-[200px]:rounded-[6px] max-[200px]:p-[6px]"
+        [style.animation-delay]="$index * 100 + 'ms'"
+      >
           <app-post-card [post]="post"></app-post-card>   
         </article>
       }

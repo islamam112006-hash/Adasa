@@ -21,7 +21,8 @@ export const routes: Routes = [
   },
   {
     path: 'about',
-    loadComponent: () => import('./components/about/about.component').then((m) => m.AboutComponent),
+    loadComponent: () =>
+      import('./components/about/about.component').then((m) => m.AboutComponent),
   },
   {
     path: 'privacy',
@@ -30,7 +31,8 @@ export const routes: Routes = [
   },
   {
     path: 'terms',
-    loadComponent: () => import('./components/terms/terms.component').then((m) => m.TermsComponent),
+    loadComponent: () =>
+      import('./components/terms/terms.component').then((m) => m.TermsComponent),
   },
   {
     path: '**',

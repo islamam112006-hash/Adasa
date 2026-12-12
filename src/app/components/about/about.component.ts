@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import blogData from '../../../../public/assets/data/posts.json';
-import { Author } from '../../models/blog';
+import { getUniqueAuthors } from '../../utils/blog-data';
 
 @Component({
   selector: 'app-about',
@@ -10,13 +10,8 @@ import { Author } from '../../models/blog';
   styleUrl: './about.component.css',
 })
 export class AboutComponent {
-  public authors: Author[] = [];
-
-  constructor() {
-    for (const post of blogData.posts) {
-      if (!this.authors.includes(post.author)) {
-        this.authors.push(post.author);
-      }
-    }
-  }
+  public readonly authors = getUniqueAuthors(blogData.posts);
+  public readonly articleCount = blogData.posts.length;
+  public readonly categoryCount = blogData.categories.length;
+  public readonly featuredPostCount = blogData.posts.filter((post) => post.featured).length;
 }
