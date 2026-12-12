@@ -29,7 +29,7 @@
           class="px-4 py-2 rounded-xl text-sm font-medium transition-all duration-300"
           [class]="
             !currentCategory()
-              ? 'bg-gradient-to-r from-orange-500 to-orange-600 text-white'
+              ? 'bg-linear-to-r from-orange-500 to-orange-600 text-white'
               : 'bg-[#161616] text-neutral-400 border border-[#262626] hover:border-orange-500/30'
           "
         >
@@ -41,7 +41,7 @@
             class="px-4 py-2 rounded-xl text-sm font-medium transition-all duration-300"
             [class]="
               currentCategory()?.name === category.name
-                ? 'bg-gradient-to-r from-orange-500 to-orange-600 text-white'
+                ? 'bg-linear-to-r from-orange-500 to-orange-600 text-white'
                 : 'bg-[#161616] text-neutral-400 border border-[#262626] hover:border-orange-500/30'
             "
           >
@@ -199,7 +199,7 @@
             class="h-11 min-w-[44px] rounded-xl text-sm font-medium transition-all duration-300 max-[380px]:h-auto max-[380px]:min-h-[22px] max-[380px]:min-w-[22px] max-[380px]:rounded-[5px] max-[380px]:px-[6px] max-[380px]:py-1 max-[380px]:text-[0.55rem] max-[380px]:leading-none max-[280px]:min-h-5 max-[280px]:min-w-5 max-[280px]:rounded-[4px] max-[280px]:px-[5px] max-[280px]:py-[3px] max-[280px]:text-[0.5rem] max-[200px]:min-h-[18px] max-[200px]:min-w-[18px] max-[200px]:px-1 max-[200px]:py-[2px] max-[200px]:text-[0.45rem]"
             [class]="
               currentPage() === number
-                ? 'bg-gradient-to-r from-orange-500 to-orange-600 text-white shadow-lg'
+                ? 'bg-linear-to-r from-orange-500 to-orange-600 text-white shadow-lg'
                 : 'bg-[#161616] text-neutral-400 border border-[#262626] hover:border-orange-500/50 hover:text-white'
             "
           >
