@@ -32,7 +32,6 @@
         <a
           class="btn-primary gap-2 group"
           routerLink="/blog"
-          data-discover="true"
           ><span>استكشف المقالات</span
           ><svg
             class="w-5 h-5 group-hover:-translate-x-1 transition-transform rotate-180"
@@ -49,7 +48,6 @@
         ><a
           class="btn-secondary gap-2"
           routerLink="/about"
-          data-discover="true"
           ><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path
               stroke-linecap="round"
@@ -122,7 +120,6 @@
       <a
         class="group inline-flex items-center gap-2 px-5 py-2.5 bg-linear-to-r from-orange-500 to-orange-600 text-white rounded-xl font-medium transition-all duration-300 hover:-translate-y-0.5"
         routerLink="/blog"
-        data-discover="true"
         >عرض الكل<svg
           class="w-4 h-4 group-hover:-translate-x-1 transition-transform rotate-180"
           fill="none"
@@ -143,7 +140,7 @@
           class="group relative bg-[#161616] rounded-3xl overflow-hidden border border-[#262626] hover:border-orange-500/30 transition-all duration-500"
           [style.animation-delay]="$index * 100 + 'ms'"
         >
-          <a class="block" [routerLink]="['/blog', post.slug]" data-discover="true"
+          <a class="block" [routerLink]="['/blog', post.slug]"
             ><div class="grid md:grid-cols-2 gap-0">
               <div class="relative h-72 md:h-100 overflow-hidden">
                 <img
@@ -255,7 +252,6 @@
           class="group relative block p-6 rounded-2xl bg-[#161616] border border-[#262626] overflow-hidden hover:border-orange-500/30 transition-all duration-500 hover:-translate-y-1"
           [routerLink]="['/blog']"
           [queryParams]="{ category: category.name }"
-          data-discover="true"
           [style.animation-delay]="$index * 100 + 'ms'"
           ><div
             class="absolute inset-0 bg-linear-to-br from-orange-500 to-yellow-500 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
@@ -327,7 +323,6 @@
       <a
         class="group inline-flex items-center gap-2 text-orange-500 font-semibold hover:text-orange-400 transition-colors"
         routerLink="/blog"
-        data-discover="true"
         >عرض جميع المقالات<svg
           class="w-5 h-5 group-hover:-translate-x-1 transition-transform rotate-180"
           fill="none"
@@ -373,45 +368,18 @@
         </svg>
       </div>
       <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">
-        اشترك في <span class="gradient-text">نشرتنا الإخبارية</span>
+        شاركنا <span class="gradient-text">شغف التصوير</span>
       </h2>
       <p class="text-neutral-400 text-lg mb-8 max-w-xl mx-auto">
-        احصل على نصائح التصوير الحصرية ودروس جديدة مباشرة في بريدك الإلكتروني
+        هل لديك سؤال أو تجربة تود مشاركتها؟ تواصل معنا، وسنكون سعداء بالحديث عن التصوير.
       </p>
-      <form class="flex flex-col sm:flex-row gap-3 max-w-lg mx-auto mb-6">
-        <input
-          placeholder="أدخل بريدك الإلكتروني"
-          class="flex-1 px-5 py-4 rounded-xl bg-[#0a0a0a] border border-[#262626] focus:outline-none focus:border-orange-500/50 text-white placeholder-neutral-500 transition-colors"
-          type="email"
-        /><button
-          type="submit"
-          class="px-8 py-4 bg-linear-to-r from-orange-500 to-orange-600 text-white font-semibold rounded-xl hover:from-orange-600 hover:to-orange-700 transition-all duration-300"
-        >
-          اشترك الآن
-        </button>
-      </form>
-      <div class="flex flex-wrap items-center justify-center gap-4 text-sm text-neutral-500">
-        <div class="flex items-center gap-4">
-          <div class="flex -space-x-2 space-x-reverse">
-            <img
-              class="w-8 h-8 rounded-full border-2 border-[#161616]"
-              alt=""
-              src="assets/users/user1.jpg"
-            /><img
-              class="w-8 h-8 rounded-full border-2 border-[#161616]"
-              alt=""
-              src="assets/users/user2.jpg"
-            /><img
-              class="w-8 h-8 rounded-full border-2 border-[#161616]"
-              alt=""
-              src="assets/users/user3.jpg"
-            />
-          </div>
-          <span>انضم لـ <span class="text-white font-medium">+10,000</span> مصور</span>
-        </div>
-        <span class="hidden sm:inline text-[#262626]">•</span><span>بدون إزعاج</span
-        ><span class="hidden sm:inline text-[#262626]">•</span><span>إلغاء الاشتراك في أي وقت</span>
-      </div>
+      <a
+        class="inline-flex items-center justify-center gap-2 px-8 py-4 bg-linear-to-r from-orange-500 to-orange-600 text-white font-semibold rounded-xl hover:from-orange-600 hover:to-orange-700 transition-all duration-300"
+        href="mailto:islamam112006@gmail.com"
+      >
+        <i class="fa-regular fa-envelope" aria-hidden="true"></i>
+        أرسل لنا رسالة
+      </a>
     </div>
   </div>
 </section>
