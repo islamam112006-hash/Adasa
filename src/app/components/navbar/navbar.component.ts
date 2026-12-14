@@ -14,7 +14,8 @@ export class NavbarComponent {
     this.isMenuOpen.update((isOpen) => !isOpen);
   }
 
-  closeMenu(): void {
+  closeMenu(returnFocusTo?: HTMLButtonElement): void {
     this.isMenuOpen.set(false);
+    returnFocusTo?.focus();
   }
 }

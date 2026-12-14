@@ -10,18 +10,16 @@ describe('App', () => {
     }).compileComponents();
   });
 
-  it('should create the app', () => {
-    const fixture = TestBed.createComponent(App);
-    const app = fixture.componentInstance;
-    expect(app).toBeTruthy();
-  });
-
-  it('should render the application shell', () => {
+  it('renders the accessible application shell', () => {
     const fixture = TestBed.createComponent(App);
     fixture.detectChanges();
     const compiled = fixture.nativeElement as HTMLElement;
     expect(compiled.querySelector('app-navbar')).not.toBeNull();
     expect(compiled.querySelector('router-outlet')).not.toBeNull();
     expect(compiled.querySelector('app-footer')).not.toBeNull();
+    expect(compiled.querySelector('nav[aria-label="التنقل الرئيسي"]')).not.toBeNull();
+    expect(compiled.querySelector('nav[aria-label="روابط الاستكشاف"]')).not.toBeNull();
+    expect(compiled.querySelector('nav[aria-label="روابط قانونية"]')).not.toBeNull();
+    expect(compiled.querySelector('[data-discover]')).toBeNull();
   });
 });

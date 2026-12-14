@@ -16,13 +16,11 @@
         <a
           class="text-white/70 hover:text-white transition-colors"
           routerLink="/"
-          data-discover="true"
           ><i class="fa-solid fa-home"></i></a
         ><i class="fa-solid fa-chevron-left text-white/30 text-xs"></i
         ><a
           class="text-white/70 hover:text-white transition-colors"
           routerLink="/blog"
-          data-discover="true"
           >المدونة</a
         ><i class="fa-solid fa-chevron-left text-white/30 text-xs"></i
         ><span class="text-orange-400 font-medium truncate max-w-50">{{
@@ -37,7 +35,6 @@
             class="px-4 py-2 bg-orange-500 text-white text-sm font-bold rounded-full hover:bg-orange-600 transition-colors"
             routerLink="/blog"
             [queryParams]="{ category: post()?.category }"
-            data-discover="true"
             >{{ post()?.category }}</a
           >
           <div class="flex items-center gap-4 text-white/70 text-sm">
@@ -233,7 +230,6 @@
               <a
                 class="block w-full py-3 bg-orange-500 text-white font-semibold rounded-xl hover:bg-orange-600 transition-colors text-center"
                 routerLink="/blog"
-                data-discover="true"
                 >تصفح المزيد</a
               >
             </div>
@@ -256,7 +252,6 @@
         <a
           class="hidden sm:flex items-center gap-2 text-orange-500 hover:text-orange-400 transition-colors group"
           routerLink="/blog"
-          data-discover="true"
           >عرض الكل<i
             class="fa-solid fa-arrow-left group-hover:-translate-x-1 transition-transform"
           ></i
@@ -268,7 +263,6 @@
           [routerLink]="['/blog', post.slug]"
 
             class="group relative bg-[#111111] rounded-2xl overflow-hidden border border-[#262626] hover:border-orange-500/30 transition-all duration-500"
-            data-discover="true"
             ><div class="relative h-48 overflow-hidden">
               <img
                 [alt]="post.title"

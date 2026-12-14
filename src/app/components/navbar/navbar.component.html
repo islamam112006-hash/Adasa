@@ -1,4 +1,5 @@
 <nav
+  aria-label="التنقل الرئيسي"
   class="fixed top-0 left-0 right-0 z-50 transition-all duration-500 bg-[#0a0a0a]/95 backdrop-blur-xl border-b border-transparent"
 >
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -24,17 +25,20 @@
             class="px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-300 text-neutral-400 hover:text-white"
             routerLink="/"
             routerLinkActive="bg-linear-to-r from-orange-500 to-orange-600 text-white"
+            ariaCurrentWhenActive="page"
             [routerLinkActiveOptions]="{ exact: true }"
             >الرئيسية</a
           ><a
             class="px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-300 text-neutral-400 hover:text-white"
             routerLink="/blog"
             routerLinkActive="bg-linear-to-r from-orange-500 to-orange-600 text-white"
+            ariaCurrentWhenActive="page"
             >المدونة</a
           ><a
             class="px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-300 text-neutral-400 hover:text-white"
             routerLink="/about"
             routerLinkActive="bg-linear-to-r from-orange-500 to-orange-600 text-white"
+            ariaCurrentWhenActive="page"
             >من نحن</a
           >
         </div>
@@ -43,6 +47,7 @@
         <a class="btn-primary text-sm" routerLink="/blog">ابدأ القراءة</a>
       </div>
       <button
+        #mobileMenuToggle
         type="button"
         (click)="toggleMenu()"
         class="md:hidden p-3 text-neutral-400 hover:text-white hover:bg-[#161616] rounded-xl transition-all duration-300 border border-transparent hover:border-[#262626]"
@@ -71,6 +76,9 @@
     </div>
     <div
       id="mobile-navigation"
+      (keydown.escape)="closeMenu(mobileMenuToggle)"
+      [inert]="!isMenuOpen()"
+      [attr.aria-hidden]="isMenuOpen() ? null : 'true'"
       class="md:hidden overflow-hidden transition-all duration-300 max-h-0"
       [class.max-h-0]="!isMenuOpen()"
       [class.max-h-96]="isMenuOpen()"
@@ -83,6 +91,7 @@
             routerLink="/"
             [routerLinkActiveOptions]="{ exact: true }"
             routerLinkActive="bg-orange-500/10 text-orange-500 border border-orange-500/30"
+            ariaCurrentWhenActive="page"
             class="px-4 py-3 rounded-xl text-sm font-medium transition-all duration-300 text-neutral-400"
             >الرئيسية</a
           >
@@ -91,6 +100,7 @@
             (click)="closeMenu()"
             routerLink="/blog"
             routerLinkActive="bg-orange-500/10 text-orange-500 border border-orange-500/30"
+            ariaCurrentWhenActive="page"
             class="px-4 py-3 rounded-xl text-sm font-medium transition-all duration-300 text-neutral-400"
             >المدونة</a
           >
@@ -99,6 +109,7 @@
             (click)="closeMenu()"
             routerLink="/about"
             routerLinkActive="bg-orange-500/10 text-orange-500 border border-orange-500/30"
+            ariaCurrentWhenActive="page"
             class="px-4 py-3 rounded-xl text-sm font-medium transition-all duration-300 text-neutral-400"
             >من نحن</a
           >
