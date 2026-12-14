@@ -1,9 +1,9 @@
 import { Component, computed, effect, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { PostCardComponent } from './components/post-card/post-card.component';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { Category } from '../../models/blog';
 import { BlogContentService } from '../../services/blog-content.service';
+import { PostCardComponent } from './components/post-card/post-card.component';
 
 @Component({
   selector: 'app-posts-cards',
@@ -13,26 +13,27 @@ import { BlogContentService } from '../../services/blog-content.service';
 })
 export class PostsCardsComponent {
   private readonly activatedRoute = inject(ActivatedRoute);
+  private readonly router = inject(Router);
   private readonly blogContent = inject(BlogContentService);
   private readonly posts = this.blogContent.posts;
   public readonly categories: Category[] = this.blogContent.categories;
   private readonly routeQueryParams = toSignal(this.activatedRoute.queryParamMap, {
     initialValue: this.activatedRoute.snapshot.queryParamMap,
   });
-  private readonly postsPerPage = 6;
-  public readonly currentCategory = signal<Category | null>(null);
-  public readonly searchQuery = signal<string | null>(null);
-  public readonly currentPage = signal(1);
-  public readonly isListView = signal(false);
-  private readonly categoryFromRoute = computed(() => {
+  private readonly pageSize = 6;
+  public readonly currentCategory = computed(() => {
     const categoryName = this.routeQueryParams().get('category');
     return this.categories.find((category) => category.name === categoryName) ?? null;
   });
-  // Apply URL category changes and restart pagination so the new filter begins on page one.
-  private readonly syncCategoryFromRoute = effect(() => {
-    this.currentCategory.set(this.categoryFromRoute());
+  public readonly searchQuery = signal<string | null>(null);
+  public readonly currentPage = signal(1);
+  public readonly isListView = signal(false);
+
+  private readonly resetPageOnCategoryChange = effect(() => {
+    this.currentCategory();
     this.currentPage.set(1);
   });
+
   public readonly filteredPosts = computed(() => {
     const normalizedSearchQuery = this.searchQuery()?.toLowerCase();
     const currentCategory = this.currentCategory();
@@ -47,20 +48,24 @@ export class PostsCardsComponent {
     });
   });
   public readonly totalPages = computed(() =>
-    Math.ceil(this.filteredPosts().length / this.postsPerPage),
+    Math.ceil(this.filteredPosts().length / this.pageSize),
   );
   public readonly pageNumbers = computed(() =>
     Array.from({ length: this.totalPages() }, (_, index) => index + 1),
   );
   public readonly paginatedPosts = computed(() =>
     this.filteredPosts().slice(
-      (this.currentPage() - 1) * this.postsPerPage,
-      this.currentPage() * this.postsPerPage,
+      (this.currentPage() - 1) * this.pageSize,
+      this.currentPage() * this.pageSize,
     ),
   );
 
-  public selectCategory(category: Category | null): void {
-    this.currentCategory.set(category);
+  public selectCategory(category: Category | null): Promise<boolean> {
+    return this.router.navigate([], {
+      relativeTo: this.activatedRoute,
+      queryParams: { category: category?.name ?? null },
+      queryParamsHandling: 'merge',
+    });
   }
 
   public setSearchQuery(searchQuery: string | null): void {
@@ -75,9 +80,9 @@ export class PostsCardsComponent {
     else this.currentPage.set(pageNumber);
   }
 
-  public clearFilters(): void {
+  public clearFilters(): Promise<boolean> {
     this.setSearchQuery(null);
-    this.selectCategory(null);
     this.goToPage(1);
+    return this.selectCategory(null);
   }
 }
