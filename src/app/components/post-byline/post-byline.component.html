@@ -1,0 +1,39 @@
+<div class="flex items-center gap-3">
+  <div class="relative">
+    <img
+      [alt]="author().name"
+      [src]="author().avatar"
+      [class]="
+        variant() === 'featured'
+          ? 'w-12 h-12 rounded-full object-cover ring-2 ring-[#262626] shadow-md'
+          : variant() === 'list'
+            ? 'w-10 h-10 rounded-full object-cover ring-2 ring-[#262626]'
+            : 'w-9 h-9 rounded-full object-cover ring-2 ring-[#262626]'
+      "
+    />
+    @if (variant() === 'featured') {
+      <span
+        aria-hidden="true"
+        class="absolute -bottom-1 -left-1 w-4 h-4 bg-orange-500 rounded-full border-2 border-[#161616]"
+      ></span>
+    }
+  </div>
+  <div>
+    <p
+      [class]="
+        variant() === 'grid'
+          ? 'text-sm font-medium text-white'
+          : 'text-sm font-semibold text-white'
+      "
+    >
+      {{ author().name }}
+    </p>
+    <p class="text-xs text-neutral-500">
+      @if (variant() === 'featured') {
+        {{ date() | arabicDate }}
+      } @else {
+        {{ author().role }}
+      }
+    </p>
+  </div>
+</div>

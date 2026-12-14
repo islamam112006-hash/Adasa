@@ -187,22 +187,11 @@
                   {{ post.excerpt }}
                 </p>
                 <div class="flex items-center justify-between mt-auto">
-                  <div class="flex items-center gap-3">
-                    <div class="relative">
-                      <img
-                        [alt]="post.author.name"
-                        [src]="post.image"
-                        class="w-12 h-12 rounded-full object-cover ring-2 ring-[#262626] shadow-md"
-                      />
-                      <div
-                        class="absolute -bottom-1 -left-1 w-4 h-4 bg-orange-500 rounded-full border-2 border-[#161616]"
-                      ></div>
-                    </div>
-                    <div>
-                      <p class="text-sm font-semibold text-white">{{ post.author.name }}</p>
-                      <p class="text-xs text-neutral-500">{{ post.date | arabicDate }}</p>
-                    </div>
-                  </div>
+                  <app-post-byline
+                    [author]="post.author"
+                    [date]="post.date"
+                    variant="featured"
+                  ></app-post-byline>
                   <span
                     class="inline-flex items-center gap-2 text-orange-500 font-semibold text-sm group-hover:gap-3 transition-all duration-300"
                     >اقرأ المقال<svg

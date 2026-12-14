@@ -1,12 +1,12 @@
 import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { BlogContentService } from '../../services/blog-content.service';
-import { ArabicDatePipe } from '../../pipes/arabic-date.pipe';
 import { PostCardComponent } from '../posts-cards/components/post-card/post-card.component';
+import { PostBylineComponent } from '../post-byline/post-byline.component';
 
 @Component({
   selector: 'app-home',
-  imports: [RouterLink, ArabicDatePipe, PostCardComponent],
+  imports: [RouterLink, PostCardComponent, PostBylineComponent],
   templateUrl: './home.component.html',
   styleUrl: './home.component.css',
 })

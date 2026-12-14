@@ -44,17 +44,10 @@
         {{ post().excerpt }}
       </p>
       <div class="flex items-center justify-between mt-auto">
-        <div class="flex items-center gap-3">
-          <img
-            [alt]="post().author.name"
-            [src]="post().author.avatar"
-            class="w-10 h-10 rounded-full object-cover ring-2 ring-[#262626]"
-          />
-          <div>
-            <p class="text-sm font-semibold text-white">{{ post().author.name }}</p>
-            <p class="text-xs text-neutral-500">{{ post().author.role }}</p>
-          </div>
-        </div>
+        <app-post-byline
+          [author]="post().author"
+          variant="list"
+        ></app-post-byline>
         <span
           class="hidden sm:inline-flex items-center gap-2 text-orange-500 font-semibold text-sm group-hover:gap-3 transition-all duration-300"
           >اقرأ المقال<svg
@@ -113,17 +106,7 @@
         {{ post().excerpt }}
       </p>
       <div class="flex items-center justify-between pt-4 border-t border-[#262626]">
-        <div class="flex items-center gap-3">
-          <img
-            class="w-9 h-9 rounded-full object-cover ring-2 ring-[#262626]"
-            [alt]="post().author.name"
-            [src]="post().author.avatar"
-          />
-          <div>
-            <p class="text-sm font-medium text-white">{{ post().author.name }}</p>
-            <p class="text-xs text-neutral-500">{{ post().author.role }}</p>
-          </div>
-        </div>
+        <app-post-byline [author]="post().author"></app-post-byline>
         <div
           class="w-8 h-8 rounded-full bg-orange-500/10 flex items-center justify-center group-hover:bg-orange-500 transition-colors duration-300 border border-orange-500/20 group-hover:border-transparent"
         >
