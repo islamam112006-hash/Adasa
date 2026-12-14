@@ -78,13 +78,16 @@
           <p class="text-lg text-neutral-200 leading-relaxed italic">"{{ post()?.excerpt }}"</p>
         </div>
         <div class="prose-custom">
-          @for (contentSection of contentSections(); track $index) {
-            @if ($index === 0) {
+          @for (
+            contentSection of contentSections();
+            track contentSection.kind === 'section' ? contentSection.id : contentSection.kind
+          ) {
+            @if (contentSection.kind === 'introduction') {
               <p class="text-neutral-300 leading-relaxed mb-6 text-lg">
                 {{ contentSection.content }}
               </p>
             } @else {
-              <div [id]="'section-' + $index" class="relative -top-28"></div>
+              <div [id]="contentSection.id" class="relative -top-28"></div>
               <h2
                 class="text-2xl md:text-3xl font-bold text-white mt-14 mb-6 flex items-center gap-4 scroll-mt-24"
               >
@@ -182,15 +185,18 @@
               <h3 class="font-bold text-white">محتويات المقال</h3>
             </div>
             <nav class="space-y-2">
-              @for (contentSection of contentSections(); track $index) {
-                @if ($index !== 0) {
+              @for (
+                contentSection of contentSections();
+                track contentSection.kind === 'section' ? contentSection.id : contentSection.kind
+              ) {
+                @if (contentSection.kind === 'section') {
                   <a
                     [routerLink]="[]"
-                    [fragment]="'section-' + $index"
+                    [fragment]="contentSection.id"
                     class="flex items-center gap-3 p-3 rounded-xl text-neutral-400 hover:text-orange-500 hover:bg-orange-500/5 transition-all duration-300 group"
                     ><span
                       class="flex items-center justify-center w-6 h-6 bg-[#1a1a1a] rounded-lg text-xs font-bold text-neutral-500 group-hover:bg-orange-500/10 group-hover:text-orange-500 transition-colors"
-                      >{{ $index }}</span
+                      >{{ contentSection.number }}</span
                     ><span class="text-sm">{{ contentSection.title }}</span></a
                   >
                 }

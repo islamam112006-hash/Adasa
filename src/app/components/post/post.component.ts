@@ -3,6 +3,7 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { ArabicDatePipe } from '../../pipes/arabic-date.pipe';
 import { BlogContentService } from '../../services/blog-content.service';
+import { ArticleContentBlock, parseArticleContent } from '../../utils/article-content';
 
 @Component({
   selector: 'app-post',
@@ -21,9 +22,9 @@ export class PostComponent {
     const slug = this.routeParameters().get('slug');
     return this.posts.find((post) => post.slug === slug);
   });
-  public readonly contentSections = computed(() => {
+  public readonly contentSections = computed<ArticleContentBlock[]>(() => {
     const post = this.post();
-    return post ? this.parsePostContent(post.content) : [];
+    return post ? parseArticleContent(post.content) : [];
   });
   public readonly relatedPosts = computed(() => {
     const currentPost = this.post();
@@ -41,22 +42,4 @@ export class PostComponent {
     }
   });
 
-  private parsePostContent(markdownContent: string): { title: string; content: string }[] {
-    // Text before the first heading is the introduction; later chunks become titled sections.
-    const markdownSections = markdownContent.split(/##\s+/);
-    const introduction = markdownSections.shift()?.trim();
-
-    const contentSections = markdownSections.map((markdownSection) => {
-      const sectionLines = markdownSection.split('\n');
-      const title = sectionLines[0].trim();
-      const content = sectionLines.slice(1).join('\n').trim();
-      return { title, content };
-    });
-
-    if (introduction) {
-      contentSections.unshift({ title: 'المقدمة', content: introduction });
-    }
-
-    return contentSections;
-  }
 }
