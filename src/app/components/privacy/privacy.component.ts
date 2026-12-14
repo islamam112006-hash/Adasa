@@ -1,5 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { BlogContentService } from '../../services/blog-content.service';
 
 @Component({
   selector: 'app-privacy',
@@ -7,4 +8,6 @@ import { RouterLink } from '@angular/router';
   templateUrl: './privacy.component.html',
   styleUrl: './privacy.component.css',
 })
-export class PrivacyComponent {}
+export class PrivacyComponent {
+  public readonly siteInfo = inject(BlogContentService).siteInfo;
+}

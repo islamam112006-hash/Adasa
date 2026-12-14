@@ -1,6 +1,6 @@
 export interface BlogData {
   posts: Post[];
-  categories: Category[];
+  categories: CategoryDefinition[];
   siteInfo: SiteInfo;
 }
 
@@ -25,10 +25,13 @@ export interface Author {
   role: string;
 }
 
-export interface Category {
+export interface CategoryDefinition {
   name: string;
+  icon: string;
+}
+
+export interface Category extends CategoryDefinition {
   count: number;
-  color: string;
 }
 
 export interface SiteInfo {

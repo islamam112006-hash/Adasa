@@ -19,7 +19,7 @@
         </p>
         <div class="flex gap-2">
           <a
-            href="https://github.com/islamam112006"
+            [href]="siteInfo.social.github"
             target="_blank"
             rel="noopener noreferrer"
             class="w-10 h-10 bg-[#161616] border border-[#262626] hover:bg-linear-to-br hover:from-orange-500 hover:to-orange-600 hover:border-transparent rounded-xl flex items-center justify-center text-neutral-500 hover:text-white transition-all duration-300 hover:scale-110"
@@ -31,7 +31,7 @@
                 clip-rule="evenodd"
               ></path></svg></a
           ><a
-            href="https://www.linkedin.com/in/islam-am-112006/"
+            [href]="siteInfo.social.linkedin"
             target="_blank"
             rel="noopener noreferrer"
             class="w-10 h-10 bg-[#161616] border border-[#262626] hover:bg-linear-to-br hover:from-orange-500 hover:to-orange-600 hover:border-transparent rounded-xl flex items-center justify-center text-neutral-500 hover:text-white transition-all duration-300 hover:scale-110"
@@ -148,7 +148,7 @@
         </p>
         <a
           class="inline-flex items-center gap-2 btn-primary text-sm"
-          href="mailto:islamam112006@gmail.com"
+          [href]="'mailto:' + siteInfo.email"
         >
           <i class="fa-regular fa-envelope" aria-hidden="true"></i>
           راسلنا بالبريد الإلكتروني

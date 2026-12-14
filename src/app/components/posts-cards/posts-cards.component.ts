@@ -2,8 +2,8 @@ import { Component, computed, effect, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { PostCardComponent } from './components/post-card/post-card.component';
 import { ActivatedRoute } from '@angular/router';
-import blogData from '../../../../public/assets/data/posts.json';
-import { Category, Post } from '../../models/blog';
+import { Category } from '../../models/blog';
+import { BlogContentService } from '../../services/blog-content.service';
 
 @Component({
   selector: 'app-posts-cards',
@@ -13,8 +13,9 @@ import { Category, Post } from '../../models/blog';
 })
 export class PostsCardsComponent {
   private readonly activatedRoute = inject(ActivatedRoute);
-  private readonly posts: Post[] = blogData.posts;
-  public readonly categories: Category[] = blogData.categories;
+  private readonly blogContent = inject(BlogContentService);
+  private readonly posts = this.blogContent.posts;
+  public readonly categories: Category[] = this.blogContent.categories;
   private readonly routeQueryParams = toSignal(this.activatedRoute.queryParamMap, {
     initialValue: this.activatedRoute.snapshot.queryParamMap,
   });

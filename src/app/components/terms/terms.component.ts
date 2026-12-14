@@ -1,5 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { BlogContentService } from '../../services/blog-content.service';
 
 @Component({
   selector: 'app-terms',
@@ -7,4 +8,6 @@ import { RouterLink } from '@angular/router';
   templateUrl: './terms.component.html',
   styleUrl: './terms.component.css',
 })
-export class TermsComponent {}
+export class TermsComponent {
+  public readonly siteInfo = inject(BlogContentService).siteInfo;
+}

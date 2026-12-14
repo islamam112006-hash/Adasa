@@ -1,9 +1,8 @@
 import { Component, computed, effect, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import blogData from '../../../../public/assets/data/posts.json';
-import { Post } from '../../models/blog';
 import { ArabicDatePipe } from '../../pipes/arabic-date.pipe';
+import { BlogContentService } from '../../services/blog-content.service';
 
 @Component({
   selector: 'app-post',
@@ -14,7 +13,7 @@ import { ArabicDatePipe } from '../../pipes/arabic-date.pipe';
 export class PostComponent {
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
-  private readonly posts: Post[] = blogData.posts;
+  private readonly posts = inject(BlogContentService).posts;
   private readonly routeParameters = toSignal(this.route.paramMap, {
     initialValue: this.route.snapshot.paramMap,
   });

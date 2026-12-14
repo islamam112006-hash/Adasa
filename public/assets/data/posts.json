@@ -506,11 +506,11 @@
     }
   ],
   "categories": [
-    { "name": "إضاءة", "count": 4, "color": "emerald" },
-    { "name": "بورتريه", "count": 6, "color": "purple" },
-    { "name": "مناظر طبيعية", "count": 4, "color": "blue" },
-    { "name": "تقنيات", "count": 9, "color": "orange" },
-    { "name": "معدات", "count": 5, "color": "emerald" }
+    { "name": "إضاءة", "icon": "fa-sun" },
+    { "name": "بورتريه", "icon": "fa-user" },
+    { "name": "مناظر طبيعية", "icon": "fa-mountain-sun" },
+    { "name": "تقنيات", "icon": "fa-sliders" },
+    { "name": "معدات", "icon": "fa-camera" }
   ],
   "siteInfo": {
     "name": "عدسة",
@@ -519,7 +519,7 @@
     "email": "islamam112006@gmail.com",
     "social": {
       "github": "https://github.com/islamam112006",
-      "linkedin": "https://www.linkedin.com/in/islam-ayman-b7239b345?utm_source=share_via&utm_content=profile&utm_medium=member_android"
+      "linkedin": "https://www.linkedin.com/in/islam-am-112006/"
     }
   }
 }

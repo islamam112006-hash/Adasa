@@ -1,7 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import blogData from '../../../../public/assets/data/posts.json';
-import { Category } from '../../models/blog';
+import { BlogContentService } from '../../services/blog-content.service';
 
 @Component({
   selector: 'app-footer',
@@ -10,5 +9,8 @@ import { Category } from '../../models/blog';
   styleUrl: './footer.component.css',
 })
 export class FooterComponent {
-  public readonly categories: Category[] = blogData.categories;
+  private readonly blogContent = inject(BlogContentService);
+
+  public readonly categories = this.blogContent.categories;
+  public readonly siteInfo = this.blogContent.siteInfo;
 }

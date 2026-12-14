@@ -262,7 +262,7 @@
             >
               <i
                 class="fa-solid text-xl text-orange-500 group-hover:text-white transition-colors duration-300"
-                [class]="getIconForCategory(category.name)"
+                [class]="category.icon"
                 ></i>
             </div>
             <h3
@@ -375,7 +375,7 @@
       </p>
       <a
         class="inline-flex items-center justify-center gap-2 px-8 py-4 bg-linear-to-r from-orange-500 to-orange-600 text-white font-semibold rounded-xl hover:from-orange-600 hover:to-orange-700 transition-all duration-300"
-        href="mailto:islamam112006@gmail.com"
+        [href]="'mailto:' + siteInfo.email"
       >
         <i class="fa-regular fa-envelope" aria-hidden="true"></i>
         أرسل لنا رسالة

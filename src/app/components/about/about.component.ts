@@ -1,7 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import blogData from '../../../../public/assets/data/posts.json';
-import { getUniqueAuthors } from '../../utils/blog-data';
+import { BlogContentService } from '../../services/blog-content.service';
 
 @Component({
   selector: 'app-about',
@@ -10,8 +9,11 @@ import { getUniqueAuthors } from '../../utils/blog-data';
   styleUrl: './about.component.css',
 })
 export class AboutComponent {
-  public readonly authors = getUniqueAuthors(blogData.posts);
-  public readonly articleCount = blogData.posts.length;
-  public readonly categoryCount = blogData.categories.length;
-  public readonly featuredPostCount = blogData.posts.filter((post) => post.featured).length;
+  private readonly blogContent = inject(BlogContentService);
+
+  public readonly authors = this.blogContent.authors;
+  public readonly articleCount = this.blogContent.articleCount;
+  public readonly categoryCount = this.blogContent.categoryCount;
+  public readonly featuredPostCount = this.blogContent.featuredPostCount;
+  public readonly siteInfo = this.blogContent.siteInfo;
 }
